@@ -1,6 +1,6 @@
 # Registry & Publishing
 
-[`malabar-registry`](https://github.com/snailsquid/malabar-registry) is the official catalog (`index.json`) powering `!market`. You don't upload code to Malabar—you keep your plugin in your own public Git repository and register a pinned commit in `index.json`.
+[`malabar-registry`](https://github.com/snailsquid/malabar-registry) is the official catalog (`index.json`) powering `.market`. You don't upload code to Malabar—you keep your plugin in your own public Git repository and register a pinned commit in `index.json`.
 
 ## How Repos, Plugins, and Commands Map
 
@@ -30,7 +30,7 @@ Point `malabar-cli` at the parent folder containing your plugin directory:
 cargo run --bin malabar-cli -- --plugins ./path/to/plugins-parent-dir
 ```
 
-Enable it with `!enable <id>`, run every command, test config/secrets, and verify edge cases.
+Enable it with `.enable <id>`, run every command, test config/secrets, and verify edge cases.
 
 ### 3. Get the exact 40-character commit SHA
 
@@ -52,7 +52,7 @@ Fork [`snailsquid/malabar-registry`](https://github.com/snailsquid/malabar-regis
   "id": "my-plugin",
   "name": "My Plugin",
   "version": "1.0.0",
-  "description": "Short summary shown in !market.",
+  "description": "Short summary shown in .market.",
   "repo_url": "https://github.com/owner/repo.git",
   "pinned_sha": "0123456789abcdef0123456789abcdef01234567",
   "subdir": "optional/relative/path",
@@ -66,11 +66,11 @@ Fork [`snailsquid/malabar-registry`](https://github.com/snailsquid/malabar-regis
 | `id` | Yes | 1–32 chars, lowercase `a-z`, `0-9`, `-`, `_`. Must match `plugin.json`. |
 | `name` | Yes | Human-readable display name. |
 | `version` | Yes | Valid SemVer (`1.0.0`). Must match `plugin.json`. |
-| `description` | No | Short summary displayed in `!market`. |
+| `description` | No | Short summary displayed in `.market`. |
 | `repo_url` | Yes | Public `https://` Git URL (no `http://`, `git@`, credentials, or private/loopback IPs). |
 | `pinned_sha` | Yes | Exact 40-character lowercase hex commit SHA. |
 | `subdir` | No | Relative path inside the repo containing `plugin.json` (no `..` or absolute paths). |
-| `categories` | No | Searchable tags shown/matched in `!market <query>`. |
+| `categories` | No | Searchable tags shown/matched in `.market <query>`. |
 | `verified` | No | Set to `false` on submission; maintainers promote reviewed plugins to `true`. |
 
 ### 5. Validate locally and open a PR
@@ -92,7 +92,7 @@ To release a new version:
 
 **How upgrades behave in active rooms:**
 - **Patch / minor bumps (`1.0.x`, `1.x.0`):** Applied seamlessly when a host reloads/upgrades.
-- **Major bumps (`2.0.0`):** Malabar automatically calls `migrate(ctx, fromVersion)` per enabled room. If your plugin doesn't export `migrate`, Malabar pauses it in existing rooms and prompts Room Admins to reset cleanly with `!purge`.
+- **Major bumps (`2.0.0`):** Malabar automatically calls `migrate(ctx, fromVersion)` per enabled room. If your plugin doesn't export `migrate`, Malabar pauses it in existing rooms and prompts Room Admins to reset cleanly with `.purge`.
 
 ## Verification & Review Checklist
 
@@ -107,12 +107,12 @@ Community submissions start with `"verified": false`. Maintainers review and fli
   - A `secret: true` config field with a plaintext `default`
   - Blocked/internal domains in `requires.http`
 - **Flagged for closer review:**
-  - `requires.http: ["*"]` (wildcard outbound HTTP — emits a warning on `!enable` and may be blocked by host policy)
+  - `requires.http: ["*"]` (wildcard outbound HTTP — emits a warning on `.enable` and may be blocked by host policy)
   - `requires.hooks: ["on_message"]` (receives every room message)
 
 ## Skipping the Public Registry (Private / Direct Installs)
 
 You don't have to publish to `malabar-registry` to use a plugin:
-- **Direct install in chat:** A `host_admin` can install any HTTPS Git repo + pinned SHA with `!host install <repo_url> <pinned_sha>`.
+- **Direct install in chat:** A `host_admin` can install any HTTPS Git repo + pinned SHA with `.host install <repo_url> <pinned_sha>`.
 - **Your own catalog:** Host your own `index.json` anywhere over HTTPS and pass `--marketplace <url>` (or `MALABAR_MARKETPLACE_URL` in `malabar-waha`).
 - **Local folder:** Pass `--plugins <dir>` to load plugins straight from disk with live reload.

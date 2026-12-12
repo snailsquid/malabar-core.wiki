@@ -30,11 +30,11 @@ Users configured as `host_admin` can manage a running instance right from chat:
 
 | Command | Purpose |
 | :--- | :--- |
-| `!host status` | Show loaded plugin count, active/paused bindings, and adapters |
-| `!host reload` | Refresh registries, clear QuickJS bytecode cache, check upgrades |
-| `!host install <repo_url> <pinned_sha>` | Install a plugin directly from a pinned HTTPS Git commit |
-| `!host upgrade <plugin_id>` | Trigger upgrade / migration check for a plugin |
-| `!host audit [limit]` | View recent security & lifecycle audit entries |
+| `.host status` | Show loaded plugin count, active/paused bindings, and adapters |
+| `.host reload` | Refresh registries, clear QuickJS bytecode cache, check upgrades |
+| `.host install <repo_url> <pinned_sha>` | Install a plugin directly from a pinned HTTPS Git commit |
+| `.host upgrade <plugin_id>` | Trigger upgrade / migration check for a plugin |
+| `.host audit [limit]` | View recent security & lifecycle audit entries |
 
 ## 4. Building a Custom Platform Bridge
 

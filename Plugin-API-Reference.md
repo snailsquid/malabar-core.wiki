@@ -9,7 +9,7 @@ Quick reference for `plugin.json`, exported handlers, `ctx.*`, and sandbox limit
 | `id` | `string` (required) | 1–32 chars (`a-z`, `0-9`, `-`, `_`) |
 | `name` | `string` (required) | Display name |
 | `version` | `string` (required) | SemVer (e.g. `"1.0.0"`) |
-| `description` | `string` | Shown in `!market` and `!help` |
+| `description` | `string` | Shown in `.market` and `.help` |
 | `entry` | `string` (required) | Relative path to JS entry file (e.g. `"index.js"`) |
 | `room_scope` | `string` | `"any"` (default), `"group_only"`, or `"dm_only"` |
 | `commands` | `array` | `{ name, description?, usage?, admin_only? }` |

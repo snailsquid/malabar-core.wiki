@@ -4,7 +4,7 @@
 
 ## Where to Start
 
-- **New to Malabar in chat?** → [[Using Malabar|Using-Malabar]] (browsing `!market`, enabling plugins, safe DM secrets, aliases)
+- **New to Malabar in chat?** → [[Using Malabar|Using-Malabar]] (browsing `.market`, enabling plugins, safe DM secrets, aliases)
 - **Want to publish a plugin?** → [[Registry & Publishing|Registry-and-Publishing]] (how `malabar-registry` works, repo layout, PR workflow, validation rules)
 - **Writing your first plugin?** → [[Building a Plugin|Building-a-Plugin]] (5-minute walkthrough + local testing)
 - **Looking up `plugin.json` or `ctx.*`?** → [[Plugin API Reference|Plugin-API-Reference]]
@@ -32,7 +32,7 @@ cargo run --bin malabar-cli -- \
 Then type right in the prompt:
 
 ```text
-!market
-!enable greeter
-!greet team
+.market
+.enable greeter
+.greet team
 ```
